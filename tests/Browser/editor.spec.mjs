@@ -137,7 +137,7 @@ test('keeps an incompatible preloaded editor from initializing fields', async ({
 
 test('preserves an inserted email merge tag after saving and reopening', async ({ page }) => {
     const serialized = (field) => page.evaluate((name) => (
-        window.tinymce?.get().find((editor) => editor.id.endsWith(`.${name}`))?.getContent() ?? ''
+        window.tinymce?.get().find((editor) => editor.initialized && editor.id.endsWith(`.${name}`))?.getContent() ?? ''
     ), field);
 
     await page.goto('/');
