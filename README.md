@@ -9,16 +9,16 @@ A rich-text form field for [Filament](https://filamentphp.com) with [TinyMCE 8](
 ## Requirements
 
 - PHP ^8.2
-- Laravel ^10.0 / ^11.0 / ^12.0
+- Laravel ^10.0 / ^11.0 / ^12.0 / ^13.0 (Laravel 13 needs PHP 8.3)
 - Filament ^3.0, ^4.0, or ^5.0. Follow the Laravel, PHP, and Livewire requirements of your Filament version.
 
-The release test matrix uses Laravel 12:
+The release test matrix uses Laravel 12 and 13:
 
-| Filament | Livewire | PHP | Verification |
-| --- | --- | --- | --- |
-| 3 | 3 | 8.4 | PHP and browser tests |
-| 4 | 3 | 8.4 | PHP and browser tests |
-| 5 | 4 | 8.2 and 8.4 | PHP tests on both, browser tests on 8.4 |
+| Filament | Livewire | Laravel 12 | Laravel 13 | Verification |
+| --- | --- | --- | --- | --- |
+| 3 | 3 | PHP 8.4 | PHP 8.4 | PHP and browser tests |
+| 4 | 3 | PHP 8.4 | PHP 8.4 | PHP and browser tests |
+| 5 | 4 | PHP 8.2 and 8.4 | PHP 8.3 and 8.4 | PHP tests on all, browser tests on 8.4 |
 
 Laravel 10 and 11 remain accepted where Filament supports them, but they are not part of the current release test matrix. Use a version of the optional media browser that supports your Filament release.
 

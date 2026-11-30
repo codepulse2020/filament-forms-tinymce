@@ -2,6 +2,12 @@
 
 All notable changes to `filament-forms-tinymce` will be documented in this file.
 
+## Unreleased
+
+### Added
+
+- Laravel 13 support. It needs PHP 8.3.
+
 ## 2.0.0 - 2026-11-30
 
 ### Breaking

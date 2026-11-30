@@ -22,6 +22,10 @@ jobs:
           - { os: ubuntu-latest, php: '8.4', laravel: '^12.0', filament: '^3.0', browser: true }
           - { os: ubuntu-latest, php: '8.4', laravel: '^12.0', filament: '^4.0', browser: true }
           - { os: ubuntu-latest, php: '8.4', laravel: '^12.0', filament: '^5.0', browser: true }
+          - { os: ubuntu-latest, php: '8.3', laravel: '^13.0', filament: '^5.0' }
+          - { os: ubuntu-latest, php: '8.4', laravel: '^13.0', filament: '^3.0', browser: true }
+          - { os: ubuntu-latest, php: '8.4', laravel: '^13.0', filament: '^4.0', browser: true }
+          - { os: ubuntu-latest, php: '8.4', laravel: '^13.0', filament: '^5.0', browser: true }
           - { os: windows-latest, php: '8.4', laravel: '^12.0', filament: '^3.0' }
 
     name: Filament ${{ matrix.filament }} on Laravel ${{ matrix.laravel }}, PHP ${{ matrix.php }} (${{ matrix.os }})
