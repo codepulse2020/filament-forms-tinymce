@@ -1,0 +1,91 @@
+name: run-tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 3 * * 1' # weekly, catches breaking upstream releases
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, php: '8.2', laravel: '^12.0', filament: '^5.0' }
+          - { os: ubuntu-latest, php: '8.4', laravel: '^12.0', filament: '^3.0', browser: true }
+          - { os: ubuntu-latest, php: '8.4', laravel: '^12.0', filament: '^4.0', browser: true }
+          - { os: ubuntu-latest, php: '8.4', laravel: '^12.0', filament: '^5.0', browser: true }
+          - { os: windows-latest, php: '8.4', laravel: '^12.0', filament: '^3.0' }
+
+    name: Filament ${{ matrix.filament }} on Laravel ${{ matrix.laravel }}, PHP ${{ matrix.php }} (${{ matrix.os }})
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, intl, fileinfo
+          coverage: none
+
+      - name: Install dependencies
+        shell: bash
+        run: |
+          composer update --with "laravel/framework:${{ matrix.laravel }}" --with "filament/filament:${{ matrix.filament }}" --prefer-dist --no-interaction
+
+      - name: Run tests
+        shell: bash
+        run: vendor/bin/pest
+
+      - name: Verify package metadata and code style
+        if: matrix.php == '8.2'
+        shell: bash
+        run: |
+          composer validate --strict --no-check-lock
+          vendor/bin/pint --test
+
+      - name: Setup Node
+        if: matrix.browser
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Run browser tests
+        if: matrix.browser
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          php vendor/bin/testbench filament:assets
+          npm run test:browser
+
+  audit:
+    name: Composer audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.4'
+          extensions: dom, mbstring, zip, intl, fileinfo, pdo_sqlite
+          coverage: none
+
+      - run: composer update --prefer-dist --no-interaction --no-progress
+
+      - run: composer audit
