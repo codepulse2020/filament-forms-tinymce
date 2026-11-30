@@ -2,7 +2,7 @@
 
 All notable changes to `filament-forms-tinymce` will be documented in this file.
 
-## 2.0.0 - Unreleased
+## 2.0.0 - 2026-11-30
 
 ### Breaking
 
